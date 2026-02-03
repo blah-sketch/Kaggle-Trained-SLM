@@ -3,7 +3,7 @@ Kaggle made conversational SLM.
 
 ## Dataset preparation (UltraTextbooks)
 
-This repository currently focuses on **dataset preparation** for pretraining on Kaggle (2x T4 GPUs, 30GB RAM, ~57GB disk). The scripts below stream the dataset, tokenize it, shard it into parquet files, and optionally upload to the Hugging Face Hub.
+This repository currently focuses on **dataset preparation** for pretraining on Kaggle (2x T4 GPUs, 30GB RAM, 100GB disk). The scripts below stream the dataset, tokenize it, shard it into parquet files, and optionally upload to the Hugging Face Hub.
 
 ### 1) Train a tokenizer (byte-level BPE)
 

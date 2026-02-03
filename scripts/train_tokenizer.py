@@ -6,6 +6,15 @@ from datasets import get_dataset_config_names, load_dataset
 from tokenizers import ByteLevelBPETokenizer
 from tqdm import tqdm
 
+TEXT_COLUMN_CANDIDATES = [
+    "text",
+    "content",
+    "body",
+    "article",
+    "document",
+    "raw",
+]
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -70,14 +79,15 @@ def main() -> None:
     text_column = args.text_column
     if text_column is None:
         if dataset.features:
-            if "text" in dataset.features:
-                text_column = "text"
-            else:
-                raise ValueError(
-                    "Could not infer text column. Pass --text-column explicitly."
-                )
-        else:
-            raise ValueError("Dataset features unavailable. Pass --text-column explicitly.")
+            columns = set(dataset.features.keys())
+            for candidate in TEXT_COLUMN_CANDIDATES:
+                if candidate in columns:
+                    text_column = candidate
+                    break
+        if text_column is None:
+            raise ValueError(
+                "Could not infer text column. Pass --text-column explicitly."
+            )
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
